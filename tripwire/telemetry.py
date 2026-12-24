@@ -1,6 +1,6 @@
 """Sentry setup and gen_ai span helpers.
 
-The agent loop is hand-written, so the spans are too. They follow
+The agent loop uses no framework, so the spans are made here. They follow
 Sentry's manual instrumentation guide for AI agents: one invoke_agent
 span per episode, one chat span per model request and one execute_tool
 span per tool call. The SDK also instruments the Anthropic and OpenAI

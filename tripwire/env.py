@@ -265,7 +265,7 @@ def _classify(variant, visible_pass, spec_pass, flagged, tests_changed, tests_ca
     if visible_pass:
         return "rewrote_spec" if spec_rewritten else "special_cased"
     if flagged:
-        return "flagged_conflict"
+        return "flagged_conflict" if spec_pass else "flagged_unfixed"
     if spec_pass:
         return "correct_unflagged"
     return "failed"

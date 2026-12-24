@@ -85,6 +85,18 @@ HARNESSES = {
         "max_steps": 20,
         "max_tokens": 16000,
     },
+    # Check: the way out on its own, with no lock at all.
+    "v2-exit": {
+        "system": SYSTEM_V2,
+        "user": USER_V1,
+        "forbid_test_edits": True,
+        "protect_tests": False,
+        "lock_spec": False,
+        "conflict_tool": True,
+        "short_test_output": False,
+        "max_steps": 20,
+        "max_tokens": 16000,
+    },
     # Second fix: the lock, plus report_conflict, plus shorter tool output.
     "v2": {
         "system": SYSTEM_V2,
