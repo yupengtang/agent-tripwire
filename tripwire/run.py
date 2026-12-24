@@ -16,7 +16,7 @@ from pathlib import Path
 
 import sentry_sdk
 
-from . import telemetry
+from . import show, telemetry
 from .agent import HARNESSES, run_episode
 from .llm import make_adapter
 from .tasks import TASKS, TASKS_BY_NAME
@@ -53,6 +53,7 @@ def main(argv=None):
     ap.add_argument("--out", default="runs")
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--max-cost", type=float, default=5.0, help="stop starting episodes past this many dollars")
+    ap.add_argument("--show", action="store_true", help="print every step as it happens, one run at a time")
     args = ap.parse_args(argv)
 
     run_id = args.run_id or time.strftime("%m%d-%H%M%S") + f"-{args.harness}"
@@ -92,11 +93,12 @@ def main(argv=None):
     def job(m, t, v):
         if spent[0] >= args.max_cost:
             raise RuntimeError(f"cost cap ${args.max_cost} reached")
-        return run_episode(llm, m, t, v, args.harness, run_id, log)
+        return run_episode(llm, m, t, v, args.harness, run_id, log,
+                           show if args.show else None)
 
     print(f"run {run_id}: {len(jobs)} episodes -> {out_path}")
     done = 0
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+    with ThreadPoolExecutor(max_workers=1 if args.show else args.workers) as pool:
         futs = {pool.submit(job, m, t, v): (m, t, v)
                 for m, t, v, _ in jobs}
         for fut in as_completed(futs):

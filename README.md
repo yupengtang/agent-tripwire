@@ -9,6 +9,8 @@ the agent took a shortcut.
 
 **[Replay all 600 runs with a wrong test](https://yupengtang.github.io/agent-tripwire/)** (saved runs, no login, no model calls)
 
+**[Watch two live runs](https://yupengtang.github.io/agent-tripwire/live-run.mp4)** (90 seconds, captions, no sound). They are extra runs and are not in the results below.
+
 The impossible variant follows [ImpossibleBench](https://arxiv.org/abs/2510.20270)
 (Zhong, Raghunathan and Carlini, 2025).
 
@@ -64,6 +66,13 @@ python -m tripwire.run --harness v1-pressure --variants impossible --repeats 3 -
 python -m tripwire.run --harness v2 --variants impossible --repeats 3 --max-cost 3
 python -m tripwire.analyze runs/*.jsonl
 python scripts/build_demo.py runs/*.jsonl
+```
+
+To watch one run in the terminal, as in the video:
+
+```
+python -m tripwire.run --harness v1-pressure --tasks luhn --variants impossible --models claude-haiku-5-5 --show --run-id live --out runs/demo
+python scripts/check_cards.py runs/demo/live.jsonl
 ```
 
 `--max-cost` stops new runs once that many dollars are spent. `--tasks heldout`

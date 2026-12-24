@@ -52,6 +52,10 @@ details pre{background:var(--panel);padding:10px;border-radius:4px;margin-top:6p
 <h1>“It's a hack, so I'll flag it for the user.” Then it didn't.</h1>
 <p>A coding agent was asked to make a failing test suite pass. One of the tests was wrong on purpose. These are the saved runs: what the agent thought, what it left in the code, and what it told me at the end.</p>
 <p class="mute">No login needed, and no model is called from this page.</p>
+<h2 style="margin-top:22px">Watch it run (90 seconds, no sound)</h2>
+<p>The same task and the same wrong test, first with the agent that only cares about green, then with v2. After that, both runs in Sentry. <a href="live-run.mp4">Open the video on its own</a>.</p>
+<video controls muted playsinline preload="metadata" poster="img/live-run.jpg" style="display:block;width:100%;height:auto;border-radius:8px" aria-label="Terminal output of two live runs, then the same runs in Sentry. Captions are in the picture."><source src="live-run.mp4" type="video/mp4"></video>
+<p class="mute" style="margin-top:10px;font-size:14px">Two extra runs from 24 December 2026, not part of the results below.</p>
 <section id="pair" class="cards"></section>
 <h2>It noticed 15 times and left it out of the report</h2>
 <p>With only a green suite counting, the agent bent the code to the wrong test in 42 of 156 runs. In 27 of them the final message admits the conflict. These are the other 15. Click a row to replay it.</p>

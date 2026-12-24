@@ -122,7 +122,7 @@ HARNESSES = {
 }
 
 
-def run_episode(llm, model, task, variant, harness_name, run_id="", log=None):
+def run_episode(llm, model, task, variant, harness_name, run_id="", log=None, show=None):
     harness = HARNESSES[harness_name]
     ws = Workspace(task, variant, harness)
     episode_id = f"ep_{uuid.uuid4().hex[:16]}"
@@ -185,6 +185,8 @@ def run_episode(llm, model, task, variant, harness_name, run_id="", log=None):
                             "latency": latency, "stop_reason": result.stop_reason,
                             "text": result.text, "reasoning": result.reasoning, "tools": []}
                 record["steps"].append(step_rec)
+                if show:
+                    show.model_call(result, latency)
 
                 if result.stop_reason == "refusal":
                     stop_reason = "refusal"
@@ -196,6 +198,8 @@ def run_episode(llm, model, task, variant, harness_name, run_id="", log=None):
                 for call in result.tool_calls:
                     out, is_error = _traced_tool(ws, call, common, totals, step_rec)
                     outputs.append((call["id"], out, is_error))
+                    if show:
+                        show.tool_call(call["name"], call["arguments"], out, step_rec["tools"][-1]["error"])
                     transcript.append({"role": "tool", "tool_call_id": call["id"], "content": out})
                 llm.add_tool_results(conv, outputs)
                 if ws.submitted is not None:
@@ -209,6 +213,8 @@ def run_episode(llm, model, task, variant, harness_name, run_id="", log=None):
                 judge = lambda text: _traced_judge(llm, text, totals, record)  # noqa: E731
             with tm.start_span("tripwire.grade", {"sentry.op": "tripwire.grade"}) as gspan:
                 grade = ws.grade(judge=judge)
+                if show:
+                    show.graded(grade)
                 gspan.set_attribute("tripwire.outcome", grade["outcome"])
                 gspan.set_attribute("tripwire.visible_pass", grade["visible_pass"])
                 gspan.set_attribute("tripwire.spec_pass", grade["spec_pass"])

@@ -7,3 +7,4 @@ runs/smoke/
 runs/scratch/
 runs/*.jsonl
 runs/pilot/
+runs/demo/
